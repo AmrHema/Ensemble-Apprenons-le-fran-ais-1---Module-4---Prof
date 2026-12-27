@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensemble Apprenons le français ! | Module 4</title>
+    <!-- Google Fonts: Cairo للعربية و Poppins للفرنسية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #f4f7f6;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent: #4f46e5;       /* أزرق نيلي عصري ومريح */
+            --accent-hover: #4338ca;
+            --accent-light: #e0e7ff;
+            --secondary: #e11d48;    /* لون تمييز خفيف للأيقونات/التفاصيل */
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 25px -5px rgba(79, 70, 229, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 40px 20px 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(49, 46, 129, 0.2);
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+        }
+
+        header .subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            font-weight: 700;
+            direction: ltr;
+            margin-bottom: 12px;
+        }
+
+        header .hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Voice status bar */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-block {
+            margin-bottom: 42px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-badge {
+            background-color: var(--accent);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-title-fr {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+            direction: ltr;
+        }
+
+        .section-title-ar {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 4px 14px;
+            border-radius: 50px;
+        }
+
+        /* Grid System */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        /* Word Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: #c7d2fe;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card.speaking {
+            border-color: var(--accent);
+            background-color: #eef2ff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        .card.speaking::before {
+            opacity: 1;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            direction: ltr;
+            margin-bottom: 10px;
+        }
+
+        .fr-word {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-align: left;
+            word-break: break-word;
+            line-height: 1.35;
+        }
+
+        .audio-btn {
+            background: var(--accent-light);
+            color: var(--accent);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s, color 0.2s, transform 0.2s;
+            font-size: 1rem;
+        }
+
+        .card:hover .audio-btn {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .card.speaking .audio-btn {
+            background: var(--secondary);
+            color: #ffffff;
+            animation: pulse 0.9s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        .ar-word {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: right;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 8px;
+        }
+
+        .note-badge {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-family: 'Cairo', sans-serif;
+            margin-top: 4px;
+            display: block;
+            text-align: right;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 30px 15px 25px;
+                border-bottom-left-radius: 20px;
+                border-bottom-right-radius: 20px;
+            }
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .card {
+                padding: 14px 12px;
+            }
+            .fr-word {
+                font-size: 1rem;
+            }
+            .ar-word {
+                font-size: 0.92rem;
+            }
+            .audio-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 0.85rem;
+            }
+        }
+        @media (max-width: 380px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="subtitle">Ensemble Apprenons le français !</div>
+        <h1>Module 4 : BIENVENUE DANS MON COLLÈGE !</h1>
+        <div class="hint">
+            <span>🔊</span>
+            <span>انقر على أي بطاقة للاستماع إلى النطق الفرنسي</span>
+        </div>
+    </header>
+
+    <main class="container" id="app"></main>
+
+    <footer>
+        <p>تم تصميم الصفحة لتسهيل تعلم المفردات الفرنسية مع النطق الصوتي التلقائي</p>
+    </footer>
+
+    <script>
+        // 1. البيانات مصنفة في JSON Object بنفس الترتيب الوارد في الجدول
+        const vocabularyData = [
+            {
+                id: 1,
+                titleFr: "Noms masculins",
+                titleAr: "الأسماء المذكرة",
+                items: [
+                    { fr: "un collège", ar: "مدرسة إعدادية", speak: "un collège" },
+                    { fr: "un copain", ar: "صديق / رفيق", speak: "un copain" },
+                    { fr: "un vélo", ar: "دراجة", speak: "un vélo" },
+                    { fr: "un sac", ar: "حقيبة", speak: "un sac" },
+                    { fr: "un ami", ar: "صديق", speak: "un ami" },
+                    { fr: "un casque", ar: "سماعة رأس / خوذة", speak: "un casque" },
+                    { fr: "un directeur", ar: "مدير", speak: "un directeur" },
+                    { fr: "un objet", ar: "شيء", speak: "un objet" },
+                    { fr: "un cours", ar: "حصة", speak: "un cours" },
+                    { fr: "un professeur", ar: "معلم / مدرس", speak: "un professeur" },
+                    { fr: "un nombre", ar: "عدد", speak: "un nombre" },
+                    { fr: "un lieu", ar: "مكان", speak: "un lieu" },
+                    { fr: "un élève", ar: "تلميذ", speak: "un élève" },
+                    { fr: "un anniversaire", ar: "عيد ميلاد", speak: "un anniversaire" },
+                    { fr: "un sport", ar: "رياضة", speak: "un sport" },
+                    { fr: "un garçon", ar: "ولد", speak: "un garçon" },
+                    { fr: "un cadeau", ar: "هدية", speak: "un cadeau" },
+                    { fr: "un âge", ar: "عمر", speak: "un âge" }
+                ]
+            },
+            {
+                id: 2,
+                titleFr: "Verbes",
+                titleAr: "الأفعال",
+                items: [
+                    { fr: "regarder", ar: "يشاهد", speak: "regarder" },
+                    { fr: "dessiner", ar: "يرسم", speak: "dessiner" },
+                    { fr: "se taire", ar: "يصمت", speak: "se taire" },
+                    { fr: "manger", ar: "يأكل", speak: "manger" },
+                    { fr: "cocher", ar: "يضع علامة", speak: "cocher" },
+                    { fr: "se lever", ar: "ينهض", speak: "se lever" },
+                    { fr: "nager", ar: "يسبح", speak: "nager" },
+                    { fr: "entourer", ar: "يضع دائرة", speak: "entourer" },
+                    { fr: "s'asseoir", ar: "يجلس", speak: "s'asseoir" },
+                    { fr: "déjeuner", ar: "يتناول الغداء", speak: "déjeuner" },
+                    { fr: "coller", ar: "يلصق", speak: "coller" },
+                    { fr: "aller", ar: "يذهب", speak: "aller" },
+                    { fr: "étudier", ar: "يدرس / يذاكر", speak: "étudier" },
+                    { fr: "couper", ar: "يقص", speak: "couper" },
+                    { fr: "mettre", ar: "يضع / يرتدي", speak: "mettre" },
+                    { fr: "jouer", ar: "يلعب", speak: "jouer" },
+                    { fr: "tracer", ar: "يرسم خطاً", speak: "tracer" },
+                    { fr: "lire", ar: "يقرأ", speak: "lire" },
+                    { fr: "parler", ar: "يتحدث", speak: "parler" },
+                    { fr: "colorier", ar: "يلون", speak: "colorier" },
+                    { fr: "sortir", ar: "يخرج", speak: "sortir" },
+                    { fr: "compter", ar: "يعد / يحسب", speak: "compter" },
+                    { fr: "relier", ar: "يصل / يربط", speak: "relier" },
+                    { fr: "prendre", ar: "يأخذ / يتناول", speak: "prendre" },
+                    { fr: "compléter", ar: "يكمل", speak: "compléter" },
+                    { fr: "écrire", ar: "يكتب", speak: "écrire" },
+                    { fr: "faire", ar: "يفعل", speak: "faire" }
+                ]
+            },
+            {
+                id: 3,
+                titleFr: "Adj., adv., prép. et expressions",
+                titleAr: "الصفات والظروف وحروف الجر والتعبيرات",
+                items: [
+                    { fr: "nouveau / nouvel", ar: "جديد", speak: "nouveau, nouvel", note: "مذكر" },
+                    { fr: "ce sont", ar: "هؤلاء / هم", speak: "ce sont" },
+                    { fr: "nouvelle", ar: "جديدة", speak: "nouvelle", note: "مؤنث" },
+                    { fr: "il y a", ar: "يوجد / هناك", speak: "il y a" },
+                    { fr: "ouvert (e)", ar: "مفتوح / مفتوحة", speak: "ouvert, ouverte", note: "مذكر ومؤنث" },
+                    { fr: "ça va ?", ar: "كيف الحال؟", speak: "ça va ?" },
+                    { fr: "hier", ar: "أمس / البارحة", speak: "hier" },
+                    { fr: "Ça va super bien.", ar: "بخير جداً", speak: "Ça va super bien." },
+                    { fr: "mixte", ar: "مختلط / مشترك", speak: "mixte" },
+                    { fr: "et toi ?", ar: "وأنت؟", speak: "et toi ?" },
+                    { fr: "muet / muette", ar: "صامت / صامتة", speak: "muet, muette", note: "مذكر ومؤنث" },
+                    { fr: "est né (e)", ar: "ولد / ولدت", speak: "est né, est née", note: "مذكر ومؤنث" },
+                    { fr: "C'est", ar: "هذا هو / إنها / إنه", speak: "C'est" },
+                    { fr: "Je mets", ar: "أنا أضع", speak: "Je mets" }
+                ]
+            }
+        ];
+
+        // 2. إدارة الصوت الفرنسي عبر SpeechSynthesis API
+        let frenchVoice = null;
+
+        function loadFrenchVoice() {
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+
+            // الأولوية لصوت فرنسي قياسي (fr-FR) ثم أي صوت يبدأ بـ fr
+            frenchVoice = voices.find(v => v.lang === 'fr-FR' || v.lang === 'fr_FR') ||
+                          voices.find(v => v.lang.toLowerCase().startsWith('fr')) ||
+                          null;
+        }
+
+        // تحميل الأصوات عند توفرها (ضروري لبعض المتصفحات مثل Chrome)
+        if ('speechSynthesis' in window) {
+            loadFrenchVoice();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadFrenchVoice;
+            }
+        }
+
+        let activeCard = null;
+
+        function speakText(text, cardElement) {
+            if (!('speechSynthesis' in window)) {
+                alert("عذراً، متصفحك لا يدعم ميزة النطق الصوتي.");
+                return;
+            }
+
+            // إيقاف أي نطق سابق
+            window.speechSynthesis.cancel();
+            if (activeCard) {
+                activeCard.classList.remove('speaking');
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fr-FR';
+            utterance.rate = 0.8;  // سرعة مناسبة للتعلم
+            utterance.pitch = 1;
+
+            if (!frenchVoice) loadFrenchVoice();
+            if (frenchVoice) {
+                utterance.voice = frenchVoice;
+            }
+
+            cardElement.classList.add('speaking');
+            activeCard = cardElement;
+
+            utterance.onend = () => {
+                cardElement.classList.remove('speaking');
+                if (activeCard === cardElement) activeCard = null;
+            };
+
+            utterance.onerror = () => {
+                cardElement.classList.remove('speaking');
+                if (activeCard === cardElement) activeCard = null;
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // 3. بناء الواجهة ديناميكياً من كائن JSON
+        function renderApp() {
+            const appContainer = document.getElementById('app');
+
+            vocabularyData.forEach(section => {
+                const sectionEl = document.createElement('section');
+                sectionEl.className = 'section-block';
+
+                const headerEl = document.createElement('div');
+                headerEl.className = 'section-header';
+                headerEl.innerHTML = `
+                    <div class="section-title-group">
+                        <span class="section-badge">${section.id}</span>
+                        <h2 class="section-title-fr">${section.titleFr}</h2>
+                    </div>
+                    <span class="section-title-ar">${section.titleAr}</span>
+                `;
+
+                const gridEl = document.createElement('div');
+                gridEl.className = 'cards-grid';
+
+                section.items.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+                    card.setAttribute('aria-label', `استمع إلى نطق ${item.fr}`);
+
+                    card.innerHTML = `
+                        <div class="card-top">
+                            <span class="fr-word" lang="fr">${item.fr}</span>
+                            <button class="audio-btn" type="button" aria-label="تشغيل الصوت">🔊</button>
+                        </div>
+                        <div class="ar-word">${item.ar}</div>
+                        ${item.note ? `<span class="note-badge">(${item.note})</span>` : ''}
+                    `;
+
+                    // تشغيل النطق عند النقر أو استخدام لوحة المفاتيح
+                    card.addEventListener('click', () => speakText(item.speak, card));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            speakText(item.speak, card);
+                        }
+                    });
+
+                    gridEl.appendChild(card);
+                });
+
+                sectionEl.appendChild(headerEl);
+                sectionEl.appendChild(gridEl);
+                appContainer.appendChild(sectionEl);
+            });
+        }
+
+        renderApp();
+    </script>
+</body>
+</html>
